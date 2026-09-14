@@ -612,11 +612,6 @@ Applying **LLM reasoning, behavioral modeling, graph learning, and anomaly detec
 
 - **Principal Investigator**, General Research Project, Zhejiang Provincial Department of Education, **2022–2023**
 - **Principal Investigator**, Zhejiang Province Xinmiao Talent Program, **2023–2024**
-- **Student Lead**, Tencent Rhino-Bird Research Program, **2024–2025**
-  - Led the overall research and technical development.
-  - Responsible for core technical development, experiments, and project delivery.
-  - Project received **Excellent Project Completion (Top 25%)**.
-
 
 ---
 
@@ -1105,11 +1100,6 @@ IEEE Transactions on Emerging Topics in Computing.
 
 - **项目主持人（Principal Investigator）**，浙江省教育厅一般科研项目，**2022–2023**
 - **项目主持人（Principal Investigator）**，浙江省新苗人才计划，**2023–2024**
-- **学生负责人（Student Lead）**，腾讯犀牛鸟科研项目，**2024–2025**
-  - 负责项目整体科研工作与技术方案设计。
-  - 负责核心技术开发、实验验证与项目成果交付。
-  - 项目获腾讯犀牛鸟**优秀结项，位列前 25%**。
-
 
 ---
 
