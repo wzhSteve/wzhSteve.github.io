@@ -238,6 +238,23 @@ redirect_from:
 
 }
 
+
+[data-section], #about-me { scroll-margin-top: 5rem; }
+#about-en h2, #about-zh h2 { margin-top: 1.6rem; }
+#lang-switcher { display: flex; gap: 4px; padding-bottom: 12px; margin-bottom: 1.35rem; }
+#lang-switcher button { margin: 0; padding: 5px 12px; border-radius: 4px; color: #475569; }
+#lang-switcher button[aria-pressed="true"] { color: #145887; background: #eaf3fa; font-weight: 700; }
+.paper-tools { display: flex; align-items: flex-end; flex-wrap: wrap; gap: .65rem; padding: .85rem 1rem; margin: 1rem 0; background: #f5f8fa; border-radius: 5px; }
+.paper-tools[hidden], .pub-item[hidden], .paper-group[hidden] { display: none; }
+.paper-tools label { display: grid; gap: .25rem; margin: 0; font-size: .8rem; font-weight: 600; }
+.paper-tools label:first-child { flex: 1 1 12rem; min-width: 0; }
+.paper-tools input, .paper-tools select, .paper-tools button { box-sizing: border-box; height: 2.35rem; margin: 0; padding: .4rem .65rem; border: 1px solid #aabac4; border-radius: 4px; background: #fff; color: #253b49; font: inherit; }
+.paper-tools input { min-width: 0; width: 100%; }
+.paper-tools button { cursor: pointer; font-size: .83rem; }
+.paper-tools button:disabled { opacity: .55; cursor: default; }
+.paper-count { flex-basis: 100%; color: #405766; font-size: .8rem; }
+.pub-title a { color: #165d88; text-decoration: underline; text-underline-offset: .15em; }
+
 </style>
 
 
@@ -245,11 +262,11 @@ redirect_from:
 
 <div id="lang-switcher">
 
-<button onclick="setAboutLang('en')" id="btn-en">
+<button type="button" aria-controls="about-en" aria-pressed="true" id="btn-en">
 English
 </button>
 
-<button onclick="setAboutLang('zh')" id="btn-zh">
+<button type="button" aria-controls="about-zh" aria-pressed="false" id="btn-zh">
 中文
 </button>
 
@@ -260,7 +277,7 @@ English
 <!-- ======================== ENGLISH ========================= -->
 <!-- ========================================================= -->
 
-<div id="about-en" markdown="1">
+<div id="about-en" lang="en" markdown="1">
 
 # Zehao Wang
 
@@ -269,16 +286,12 @@ English
 </div>
 
 <div class="profile-text">
-
-I study <strong>reliable and self-improving LLM agents and multi-agent systems</strong>. My research focuses on how agents can <strong>make reliable decisions, coordinate effectively, diagnose failures, and continuously improve from interaction and experience</strong>.
-
-My current interests lie at the intersection of <strong>Multi-Agent Systems, Agent Reinforcement Learning, Epistemic Reasoning, and Trustworthy AI</strong>, with an emphasis on building agent systems that can reason about their own decisions and learn better strategies over time.
-
+I study how to make <strong>LLM agents and multi-agent systems more reliable</strong>. I trace failures back to the decisions that caused them and study how agents can use execution feedback to revise their plans. My work on risk control applies a related idea to user behavior sequences, identifying patterns that help explain why an account is flagged.
 </div>
 
 ---
 
-# News
+<h2 id="news" data-section="news">News</h2>
 
 <div class="news-item">
 <span class="news-date">2026.08</span>
@@ -303,9 +316,18 @@ Continuing research on <strong>reliable and self-improving LLM agents</strong>.
 
 ---
 
-# Publications
+<h2 id="publications" data-section="publications">Publications</h2>
 
-### LLM Agents & Multi-Agent Systems
+<div class="paper-tools" hidden>
+  <label>Search publications<input type="search" class="paper-search" placeholder="Title, author, or venue"></label>
+  <label>Year<select class="paper-year"><option value="">All years</option></select></label>
+  <button type="button" class="paper-clear">Clear filters</button>
+  <span class="paper-count" role="status"></span>
+</div>
+
+
+<div class="paper-group">
+<h3>LLM Agents &amp; Multi-Agent Systems</h3>
 
 <div class="pub-item">
 
@@ -316,7 +338,7 @@ Continuing research on <strong>reliable and self-improving LLM agents</strong>.
 </div>
 
 <div class="pub-title">
-<em>DCFA: Dual-view Causal Attribution for Failure Reasoning in LLM-based Multi-agent Systems.</em>
+<a href="https://aclanthology.org/2026.emnlp-main.1887/"><em>DCFA: Dual-view Causal-inspired Attribution for Failure Reasoning in LLM-based Multi-agent Systems.</em></a>
 </div>
 
 </div>
@@ -331,13 +353,16 @@ Continuing research on <strong>reliable and self-improving LLM agents</strong>.
 </div>
 
 <div class="pub-title">
-<em>When Planning Fails Despite Correct Execution: On Epistemic Calibration for LLM-Based Multi-Agent Systems.</em>
+<a href="https://proceedings.mlr.press/v306/wang26ct.html"><em>When Planning Fails Despite Correct Execution: On Epistemic Calibration for LLM-Based Multi-Agent Systems.</em></a>
 </div>
 
 </div>
 
 
-### Trustworthy AI & Risk Control
+</div>
+
+<div class="paper-group">
+<h3>Trustworthy AI &amp; Risk Control</h3>
 
 <div class="pub-item">
 
@@ -348,7 +373,7 @@ Continuing research on <strong>reliable and self-improving LLM agents</strong>.
 </div>
 
 <div class="pub-title">
-<em>Pattern-aware Illicit Account Detection based on User Behavior Sequences.</em>
+<a href="https://doi.org/10.1145/3774904.3792401"><em>Pattern-aware Illicit Account Detection based on User Behavior Sequences.</em></a>
 </div>
 
 </div>
@@ -511,11 +536,11 @@ IEEE Transactions on Emerging Topics in Computing.
 </div>
 
 </div>
-
+</div>
 
 ---
 
-# Research
+<h2 id="research" data-section="research">Research</h2>
 
 My research is organized around a central question:
 
@@ -582,7 +607,7 @@ rather than relying solely on static prompts or external supervision.
 
 ---
 
-# Research Projects
+<h2 id="research-projects" data-section="research-projects">Research Projects</h2>
 
 ### Reliable Multi-Agent Systems
 
@@ -599,7 +624,7 @@ Applying **LLM reasoning, behavioral modeling, graph learning, and anomaly detec
 
 ---
 
-# Honors & Awards
+<h2 id="honors-and-awards" data-section="honors-and-awards">Honors &amp; Awards</h2>
 
 - **National Scholarship**, Ministry of Education of China, **2023**
 - **Huawei Scholarship**, **2023**
@@ -608,14 +633,14 @@ Applying **LLM reasoning, behavioral modeling, graph learning, and anomaly detec
 
 ---
 
-# Research Grants & Leadership
+<h2 id="research-grants" data-section="research-grants">Research Grants &amp; Leadership</h2>
 
 - **Principal Investigator**, General Research Project, Zhejiang Provincial Department of Education, **2022–2023**
 - **Principal Investigator**, Zhejiang Province Xinmiao Talent Program, **2023–2024**
 
 ---
 
-# Research & Industry Experience
+<h2 id="experience" data-section="experience">Research &amp; Industry Experience</h2>
 
 <div class="timeline-item">
 
@@ -668,7 +693,7 @@ Tencent WeChat / Tencent Rhino-Bird Research Program
 
 ---
 
-# Education
+<h2 id="education" data-section="education">Education</h2>
 
 <div class="timeline-item">
 
@@ -723,7 +748,7 @@ Xidian University
 
 ---
 
-# Research Collaboration
+<h2 id="collaboration" data-section="collaboration">Research Collaboration</h2>
 
 <div class="collaboration-box">
 
@@ -735,7 +760,7 @@ I am interested in research collaborations on:
 - Agent reasoning and decision making
 - Self-improving and self-evolving agents
 
-If you are interested in discussing research ideas or potential collaboration, feel free to reach out.
+If you are interested in discussing research ideas or potential collaboration, <a href="mailto:wzhrslh@gmail.com">email me</a>.
 
 </div>
 
@@ -747,7 +772,7 @@ If you are interested in discussing research ideas or potential collaboration, f
 <!-- ========================== 中文 ========================== -->
 <!-- ========================================================= -->
 
-<div id="about-zh" markdown="1" style="display:none;">
+<div id="about-zh" lang="zh-CN" markdown="1" style="display:none;">
 
 # 王则昊
 
@@ -756,18 +781,12 @@ If you are interested in discussing research ideas or potential collaboration, f
 </div>
 
 <div class="profile-text">
-
-我的研究主要聚焦于<strong>可靠且能够持续自我改进的大语言模型智能体（LLM Agents）与多智能体系统（Multi-Agent Systems）</strong>。
-
-我关注智能体如何<strong>做出可靠决策、进行有效协作、理解和诊断自身失败，并从交互经验中持续学习和改进</strong>。
-
-目前的研究主要位于 <strong>Multi-Agent Systems、Agent Reinforcement Learning、Epistemic Reasoning 与 Trustworthy AI</strong> 的交叉领域，重点探索如何让智能体具备更加可靠的决策能力，以及如何通过经验和强化学习实现持续自我改进。
-
+我研究<strong>大语言模型智能体与多智能体系统的可靠性</strong>，关注执行轨迹中的两个问题：哪一步决策导致了失败？智能体如何利用反馈修正后续计划？在风险控制中，我也从用户行为序列中挖掘模式，用以解释账户被识别为异常的原因。
 </div>
 
 ---
 
-# 最新动态
+<h2 id="zh-news" data-section="news">最新动态</h2>
 
 <div class="news-item">
 <span class="news-date">2026.08</span>
@@ -792,9 +811,18 @@ If you are interested in discussing research ideas or potential collaboration, f
 
 ---
 
-# 论文发表
+<h2 id="zh-publications" data-section="publications">论文发表</h2>
 
-### LLM Agents & Multi-Agent Systems
+<div class="paper-tools" hidden>
+  <label>搜索论文<input type="search" class="paper-search" placeholder="题名、作者或发表场所"></label>
+  <label>年份<select class="paper-year"><option value="">全部年份</option></select></label>
+  <button type="button" class="paper-clear">清除筛选</button>
+  <span class="paper-count" role="status"></span>
+</div>
+
+
+<div class="paper-group">
+<h3>LLM Agents &amp; Multi-Agent Systems</h3>
 
 <div class="pub-item">
 
@@ -805,7 +833,7 @@ If you are interested in discussing research ideas or potential collaboration, f
 </div>
 
 <div class="pub-title">
-<em>DCFA: Dual-view Causal Attribution for Failure Reasoning in LLM-based Multi-agent Systems.</em>
+<a href="https://aclanthology.org/2026.emnlp-main.1887/"><em>DCFA: Dual-view Causal-inspired Attribution for Failure Reasoning in LLM-based Multi-agent Systems.</em></a>
 </div>
 
 </div>
@@ -820,13 +848,16 @@ If you are interested in discussing research ideas or potential collaboration, f
 </div>
 
 <div class="pub-title">
-<em>When Planning Fails Despite Correct Execution: On Epistemic Calibration for LLM-Based Multi-Agent Systems.</em>
+<a href="https://proceedings.mlr.press/v306/wang26ct.html"><em>When Planning Fails Despite Correct Execution: On Epistemic Calibration for LLM-Based Multi-Agent Systems.</em></a>
 </div>
 
 </div>
 
 
-### Trustworthy AI & Risk Control
+</div>
+
+<div class="paper-group">
+<h3>Trustworthy AI &amp; Risk Control</h3>
 
 <div class="pub-item">
 
@@ -837,7 +868,7 @@ If you are interested in discussing research ideas or potential collaboration, f
 </div>
 
 <div class="pub-title">
-<em>Pattern-aware Illicit Account Detection based on User Behavior Sequences.</em>
+<a href="https://doi.org/10.1145/3774904.3792401"><em>Pattern-aware Illicit Account Detection based on User Behavior Sequences.</em></a>
 </div>
 
 </div>
@@ -1000,11 +1031,11 @@ IEEE Transactions on Emerging Topics in Computing.
 </div>
 
 </div>
-
+</div>
 
 ---
 
-# 研究方向
+<h2 id="zh-research" data-section="research">研究方向</h2>
 
 我的研究围绕一个核心问题展开：
 
@@ -1070,7 +1101,7 @@ IEEE Transactions on Emerging Topics in Computing.
 
 ---
 
-# 研究项目
+<h2 id="zh-research-projects" data-section="research-projects">研究项目</h2>
 
 ### Reliable Multi-Agent Systems
 
@@ -1087,7 +1118,7 @@ IEEE Transactions on Emerging Topics in Computing.
 
 ---
 
-# 荣誉与奖励
+<h2 id="zh-honors-and-awards" data-section="honors-and-awards">荣誉与奖励</h2>
 
 - **国家奖学金**，教育部，**2023**
 - **华为奖学金**，**2023**
@@ -1096,14 +1127,14 @@ IEEE Transactions on Emerging Topics in Computing.
 
 ---
 
-# 科研项目与科研领导力
+<h2 id="zh-research-grants" data-section="research-grants">科研项目与科研领导力</h2>
 
 - **项目主持人（Principal Investigator）**，浙江省教育厅一般科研项目，**2022–2023**
 - **项目主持人（Principal Investigator）**，浙江省新苗人才计划，**2023–2024**
 
 ---
 
-# 科研与产业经历
+<h2 id="zh-experience" data-section="experience">科研与产业经历</h2>
 
 <div class="timeline-item">
 
@@ -1156,7 +1187,7 @@ IEEE Transactions on Emerging Topics in Computing.
 
 ---
 
-# 教育经历
+<h2 id="zh-education" data-section="education">教育经历</h2>
 
 <div class="timeline-item">
 
@@ -1211,7 +1242,7 @@ IEEE Transactions on Emerging Topics in Computing.
 
 ---
 
-# 学术合作
+<h2 id="zh-collaboration" data-section="collaboration">学术合作</h2>
 
 <div class="collaboration-box">
 
@@ -1223,7 +1254,7 @@ IEEE Transactions on Emerging Topics in Computing.
 - Agent Reasoning 与 Decision Making
 - Self-Improving / Self-Evolving Agents
 
-如果你对相关研究方向感兴趣，欢迎通过 Email 与我联系。
+如果你对相关研究方向感兴趣，欢迎<a href="mailto:wzhrslh@gmail.com">发邮件与我联系</a>。
 
 </div>
 
@@ -1234,48 +1265,93 @@ IEEE Transactions on Emerging Topics in Computing.
 <!-- ======================== SCRIPT ========================== -->
 
 <script>
+(function () {
+  const languages = ['en', 'zh'];
+  const panels = languages.map(lang => document.getElementById('about-' + lang));
+  const state = { query: '', year: '' };
+  const legacy = { '-news': 'news', '-publications': 'publications', '-honors-and-awards': 'honors-and-awards', '-educations': 'education', '-internships': 'experience' };
+  const navZh = { 'about-me': '关于我', news: '动态', publications: '论文', research: '研究', experience: '经历', education: '教育', collaboration: '合作' };
+  const menuLinks = Array.from(document.querySelectorAll('.masthead a[href*="#"]'));
+  const originalLabels = menuLinks.map(link => link.textContent.trim());
 
-function setAboutLang(lang) {
+  function normalize(text) {
+    return text.toLowerCase().replace(/\s+/g, ' ').trim();
+  }
 
-  var en = document.getElementById('about-en');
-  var zh = document.getElementById('about-zh');
+  const filters = panels.map(panel => {
+    const controls = panel.querySelector('.paper-tools');
+    const search = controls.querySelector('input');
+    const year = controls.querySelector('select');
+    const clear = controls.querySelector('button');
+    const status = controls.querySelector('[role="status"]');
+    const years = new Set();
+    const groups = Array.from(panel.querySelectorAll('.paper-group'), group => {
+      const papers = Array.from(group.querySelectorAll('.pub-item'), item => {
+        const venue = item.querySelector('.pub-venue').textContent;
+        const match = venue.match(/\b(?:19|20)\d{2}\b/);
+        const published = match ? match[0] : '';
+        if (published) years.add(published);
+        return { item, published, text: normalize(item.textContent) };
+      });
+      return { group, papers };
+    });
+    Array.from(years).sort().reverse().forEach(value => year.add(new Option(value, value)));
 
-  var btnZh = document.getElementById('btn-zh');
-  var btnEn = document.getElementById('btn-en');
-
-  var showEn = lang !== 'zh';
-
-  zh.style.display = showEn ? 'none' : 'block';
-  en.style.display = showEn ? 'block' : 'none';
-
-  btnZh.style.fontWeight = showEn ? '400' : '600';
-  btnEn.style.fontWeight = showEn ? '600' : '400';
-
-  btnZh.style.color = showEn ? '#888' : '#222';
-  btnEn.style.color = showEn ? '#222' : '#888';
-
-  try {
-    localStorage.setItem('aboutLang', lang);
-  } catch (e) {}
-
-}
-
-(function() {
-
-  var lang = 'en';
-
-  try {
-
-    var savedLang = localStorage.getItem('aboutLang');
-
-    if (savedLang === 'zh' || savedLang === 'en') {
-      lang = savedLang;
+    function render() {
+      const words = normalize(state.query).split(' ').filter(Boolean);
+      search.value = state.query;
+      year.value = state.year;
+      let count = 0;
+      for (const { group, papers } of groups) {
+        let matches = 0;
+        for (const { item, published, text } of papers) {
+          const show = (!state.year || state.year === published) && words.every(word => text.includes(word));
+          item.hidden = !show;
+          if (show) matches++;
+        }
+        group.hidden = matches === 0;
+        count += matches;
+      }
+      clear.disabled = !state.query && !state.year;
+      status.textContent = panel.lang === 'en'
+        ? (count ? count + (count === 1 ? ' publication' : ' publications') : 'No matching publications.')
+        : (count ? '共 ' + count + ' 篇论文' : '没有符合条件的论文。');
     }
+    search.addEventListener('input', () => { state.query = search.value; render(); });
+    year.addEventListener('change', () => { state.year = year.value; render(); });
+    clear.addEventListener('click', () => { state.query = ''; state.year = ''; render(); search.focus(); });
+    controls.hidden = false;
+    return render;
+  });
 
-  } catch (e) {}
-
-  setAboutLang(lang);
-
+  function setLanguage(lang) {
+    const active = lang === 'zh' ? 1 : 0;
+    panels.forEach((panel, i) => {
+      panel.style.display = i === active ? 'block' : 'none';
+      panel.querySelectorAll('[data-section]').forEach(heading => {
+        heading.id = (i === active ? '' : languages[i] + '-') + heading.dataset.section;
+      });
+      document.getElementById('btn-' + languages[i]).setAttribute('aria-pressed', String(i === active));
+    });
+    document.documentElement.lang = panels[active].lang;
+    menuLinks.forEach((link, i) => {
+      const key = link.hash.slice(1);
+      if (navZh[key] && originalLabels[i] !== 'Homepage') {
+        link.textContent = active ? navZh[key] : originalLabels[i];
+      }
+    });
+    filters[active]();
+    try { localStorage.setItem('aboutLang', lang); } catch (e) {}
+  }
+  languages.forEach(lang => document.getElementById('btn-' + lang).addEventListener('click', () => setLanguage(lang)));
+  let lang = 'en';
+  try { if (localStorage.getItem('aboutLang') === 'zh') lang = 'zh'; } catch (e) {}
+  setLanguage(lang);
+  const key = location.hash.slice(1);
+  if (Object.prototype.hasOwnProperty.call(legacy, key)) {
+    history.replaceState(null, '', '#' + legacy[key]);
+  }
+  const target = document.getElementById(location.hash.slice(1));
+  if (target) requestAnimationFrame(() => target.scrollIntoView());
 })();
-
 </script>
